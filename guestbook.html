@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guestbook | Hadiz Akaz</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+</head>
+<body>
+
+<header>
+    <nav>
+        <h2>AKAZ.</h2>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#skills">Skills</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="guestbook.html">Guestbook</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <div class="page-heading">
+        <h1>Guestbook</h1>
+        <p>Leave a message and share your thoughts!</p>
+    </div>
+
+    <section id="guestbook-app">
+
+        <h2>Leave a Message</h2>
+
+        <form @submit.prevent="addMessage">
+
+            <label for="visitor-name">Your Name</label>
+            <input
+                id="visitor-name"
+                type="text"
+                v-model.trim="name"
+                maxlength="40"
+                placeholder="Enter your name"
+                required
+            >
+
+            <label for="visitor-message">Your Message</label>
+            <textarea
+                id="visitor-message"
+                v-model.trim="message"
+                maxlength="300"
+                placeholder="Write your message..."
+                required
+            ></textarea>
+
+            <p>{{ message.length }}/300 characters</p>
+
+            <button type="submit">Submit Message</button>
+
+        </form>
+
+        <h2>Visitor Messages ({{ messages.length }})</h2>
+
+        <p v-if="messages.length === 0">
+            No messages yet. Be the first to leave one!
+        </p>
+
+        <article
+            class="message-card"
+            v-for="item in messages"
+            :key="item.id"
+        >
+            <h3>{{ item.name }}</h3>
+            <p>{{ item.message }}</p>
+            <small>{{ item.date }}</small>
+            <br><br>
+
+            <button
+                type="button"
+                @click="deleteMessage(item.id)"
+            >
+                Delete
+            </button>
+        </article>
+
+    </section>
+</main>
+
+<footer>
+    <p>&copy; 2026 Hadiz Akaz. All Rights Reserved.</p>
+</footer>
+
+<script>
+const { createApp } = Vue;
+
+createApp({
+    data() {
+        return {
+            name: "",
+            message: "",
+            messages: JSON.parse(
+                localStorage.getItem("hadizGuestbook") || "[]"
+            )
+        };
+    },
+
+    methods: {
+        saveMessages() {
+            localStorage.setItem(
+                "hadizGuestbook",
+                JSON.stringify(this.messages)
+            );
+        },
+
+        addMessage() {
+            if (!this.name || !this.message) {
+                return;
+            }
+
+            this.messages.unshift({
+                id: Date.now(),
+                name: this.name,
+                message: this.message,
+                date: new Date().toLocaleString()
+            });
+
+            this.saveMessages();
+
+            this.name = "";
+            this.message = "";
+        },
+
+        deleteMessage(id) {
+            this.messages = this.messages.filter(
+                item => item.id !== id
+            );
+
+            this.saveMessages();
+        }
+    }
+}).mount("#guestbook-app");
+</script>
+
+</body>
+</html>
