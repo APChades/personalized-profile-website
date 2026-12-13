@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Gallery | Hadiz Akaz</title>
     <link rel="stylesheet" href="css/style.css">
-    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vue@3.4.38/dist/vue.global.prod.js"></script>
 </head>
 <body>
 
@@ -30,7 +30,7 @@
         <p>A collection of my interests and favorite things.</p>
     </div>
 
-    <section id="gallery">
+    <section id="gallery" v-cloak>
         <p v-if="photos.length === 0">No photos available yet.</p>
 
         <div class="gallery-grid">
@@ -64,4 +64,20 @@ createApp({
                 {
                     id: 2,
                     title: "Gaming",
-                    description: "One of my favorite
+                    description: "One of my favorite hobbies.",
+                    image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600"
+                },
+                {
+                    id: 3,
+                    title: "Programming",
+                    description: "Learning to create websites and applications.",
+                    image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600"
+                }
+            ]
+        };
+    }
+}).mount("#gallery");
+</script>
+
+</body>
+</html>
