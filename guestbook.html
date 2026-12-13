@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Guestbook | Hadiz Akaz</title>
     <link rel="stylesheet" href="css/style.css">
-    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vue@3.4.38/dist/vue.global.prod.js"></script>
 </head>
 <body>
 
@@ -16,8 +16,10 @@
             <li><a href="index.html">Home</a></li>
             <li><a href="index.html#about">About</a></li>
             <li><a href="index.html#skills">Skills</a></li>
+            <li><a href="index.html#projects">Projects</a></li>
             <li><a href="gallery.html">Gallery</a></li>
             <li><a href="guestbook.html">Guestbook</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
         </ul>
     </nav>
 </header>
@@ -28,12 +30,10 @@
         <p>Leave a message and share your thoughts!</p>
     </div>
 
-    <section id="guestbook-app">
-
+    <section id="guestbook-app" v-cloak>
         <h2>Leave a Message</h2>
 
         <form @submit.prevent="addMessage">
-
             <label for="visitor-name">Your Name</label>
             <input
                 id="visitor-name"
@@ -56,38 +56,26 @@
             <p>{{ message.length }}/300 characters</p>
 
             <button type="submit">Submit Message</button>
-
         </form>
 
-        <h2>Visitor Messages ({{ messages.length }})</h2>
+        <h2 style="margin-top: 50px;">Visitor Messages ({{ messages.length }})</h2>
 
         <p v-if="messages.length === 0">
             No messages yet. Be the first to leave one!
         </p>
 
-        <article
-            class="message-card"
-            v-for="item in messages"
-            :key="item.id"
-        >
+        <article class="message-card" v-for="item in messages" :key="item.id">
             <h3>{{ item.name }}</h3>
             <p>{{ item.message }}</p>
             <small>{{ item.date }}</small>
-            <br><br>
-
-            <button
-                type="button"
-                @click="deleteMessage(item.id)"
-            >
-                Delete
-            </button>
+            <button type="button" @click="deleteMessage(item.id)">Delete</button>
         </article>
-
     </section>
 </main>
 
 <footer>
     <p>&copy; 2026 Hadiz Akaz. All Rights Reserved.</p>
+    <p><a href="index.html">Back to Home</a></p>
 </footer>
 
 <script>
@@ -98,18 +86,13 @@ createApp({
         return {
             name: "",
             message: "",
-            messages: JSON.parse(
-                localStorage.getItem("hadizGuestbook") || "[]"
-            )
+            messages: JSON.parse(localStorage.getItem("hadizGuestbook") || "[]")
         };
     },
 
     methods: {
         saveMessages() {
-            localStorage.setItem(
-                "hadizGuestbook",
-                JSON.stringify(this.messages)
-            );
+            localStorage.setItem("hadizGuestbook", JSON.stringify(this.messages));
         },
 
         addMessage() {
@@ -131,10 +114,7 @@ createApp({
         },
 
         deleteMessage(id) {
-            this.messages = this.messages.filter(
-                item => item.id !== id
-            );
-
+            this.messages = this.messages.filter(item => item.id !== id);
             this.saveMessages();
         }
     }
